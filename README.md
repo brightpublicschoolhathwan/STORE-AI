@@ -1,25 +1,35 @@
 # STORE AI
 
-Mobile-first game marketplace starter built with React + Vite. Includes a responsive storefront, developer submission form, approval queue, game detail view and PWA install manifest.
+Mobile-first game marketplace built with React + Vite. Includes a responsive storefront, Supabase email authentication, developer submissions, admin review and a PWA install manifest.
 
-## Run locally
-- Install Node.js 18+
-- Run `npm install`
-- Copy `.env.example` to `.env.local` and add the Supabase project URL and anon/public key.
-- Run `npm run dev`
-- Build with `npm run build`
+## Local setup
+1. Install Node.js 18+.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local`.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`.
+5. Run `npm run dev`; build with `npm run build`.
 
-## Backend foundation added
-- Optional Supabase client configuration is in `src/lib/supabase.js`.
-- Database tables, signup profile trigger, role checks, Row Level Security and private APK storage bucket policies are in `supabase/schema.sql`.
-- Run that SQL in the Supabase SQL Editor after creating a project.
-- Create an account through Supabase Auth, then assign the first admin role manually in SQL using the account UUID (instructions are commented at the bottom of the schema).
-- Keep the bucket private. Use authenticated, short-lived signed download links after approval.
+For the deployed site, add those same two variables in the hosting provider's environment-variable settings and redeploy. Never commit `.env.local` or secret keys.
 
-## Current UI status
-The current React screens still use browser localStorage for their demo submission and approval flow. The Supabase schema/client are groundwork and are not yet wired into those screens. Do not treat the client-side demo admin code as secure or expose the demo UI publicly as a real moderation system.
+## Supabase setup
+1. Create a Supabase project.
+2. Open **SQL Editor** and run the complete file `supabase/schema.sql`.
+3. In **Authentication → Providers**, enable Email. For easier testing you may disable email confirmation; for public launch keep confirmation enabled and configure the email provider.
+4. In **Project Settings → API**, copy the Project URL and the publishable/anon client key into the two frontend environment variables above.
+5. Create your account through STORE AI's Sign in → Create account screen.
+6. To grant the first administrator, open **Authentication → Users**, copy that account's UUID, then run in SQL Editor:
+   `update public.profiles set role = 'admin' where id = 'PASTE-ACCOUNT-UUID-HERE';`
+7. Sign out and sign back in, then open Admin to review submissions.
 
-## Before public launch
-Wire the UI to Supabase Auth, database and private storage; enforce approval and admin actions server-side; add server-side APK inspection/malware scanning, abuse reporting, moderation audit logs, rate limiting, privacy/terms pages, and operational monitoring. Validate Android package signatures and files before distribution. A signed Android APK/AAB and Play Store release require separate Android build, signing, policy and release steps. Developer payouts must not be advertised until payment provider onboarding, age/identity/tax checks, payout terms and legal compliance are complete.
+The database Row Level Security policies control which game rows are visible and who can approve submissions. New signups receive the developer role; users cannot grant themselves admin access.
 
-Never put a Supabase service_role key in frontend environment variables or browser code. The anon key is intended for client use only when RLS is correctly configured.
+## Current limitations
+- The app currently accepts a hosted download URL; direct APK upload is not yet available in the UI.
+- The private `game-builds` storage bucket and signed-download support are groundwork for later APK upload integration.
+- Demo sample games are illustrative listings and do not have real downloads.
+- Downloads are not yet counted by a trusted server-side counter.
+- A PWA can be installed from a supported browser. A signed Android APK/AAB requires a separate native wrapper/build, signing and device testing.
+- Before public launch, add file inspection/malware scanning, abuse reporting, moderation audit logs, rate limiting, privacy/terms pages and operational monitoring.
+
+## Security
+The publishable/anon key is designed for browser use when Row Level Security is enabled. Never put a Supabase `service_role` or secret key in frontend code, GitHub, or Android app resources. Never share database passwords.
