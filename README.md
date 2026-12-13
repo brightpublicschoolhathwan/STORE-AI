@@ -5,18 +5,21 @@ Mobile-first game marketplace starter built with React + Vite. Includes a respon
 ## Run locally
 - Install Node.js 18+
 - Run `npm install`
+- Copy `.env.example` to `.env.local` and add the Supabase project URL and anon/public key.
 - Run `npm run dev`
 - Build with `npm run build`
 
-## Current starter behavior
-- Demo game listings are marked as samples.
-- Developer submissions are stored in the current browser's localStorage.
-- Admin demo code: `STOREAI-DEMO`.
-- Admin approval changes visibility in that browser only.
-- Download links open the submitted URL.
+## Backend foundation added
+- Optional Supabase client configuration is in `src/lib/supabase.js`.
+- Database tables, signup profile trigger, role checks, Row Level Security and private APK storage bucket policies are in `supabase/schema.sql`.
+- Run that SQL in the Supabase SQL Editor after creating a project.
+- Create an account through Supabase Auth, then assign the first admin role manually in SQL using the account UUID (instructions are commented at the bottom of the schema).
+- Keep the bucket private. Use authenticated, short-lived signed download links after approval.
 
-## Important before public launch
-This repository is a front-end starter, not a production-ready APK distribution service. Local browser storage and a client-side demo code are not secure. Before accepting public uploads, implement server-side authentication/roles, a database with row-level security, private object storage, APK file size/type validation, malware scanning, abuse reporting, moderation audit logs, rate limiting, and legal/privacy/terms workflows. Never trust client-side approval state. APK signing, Android packaging, Play distribution, and secure download hosting require separate release configuration. Do not promise developer earnings until payment provider onboarding, identity/tax verification, payout rules, and applicable legal compliance are complete.
+## Current UI status
+The current React screens still use browser localStorage for their demo submission and approval flow. The Supabase schema/client are groundwork and are not yet wired into those screens. Do not treat the client-side demo admin code as secure or expose the demo UI publicly as a real moderation system.
 
-## Suggested free-tier backend
-Supabase Auth + Postgres + Storage can be connected using project environment variables and strict Row Level Security policies. Do not put service-role secrets in browser code.
+## Before public launch
+Wire the UI to Supabase Auth, database and private storage; enforce approval and admin actions server-side; add server-side APK inspection/malware scanning, abuse reporting, moderation audit logs, rate limiting, privacy/terms pages, and operational monitoring. Validate Android package signatures and files before distribution. A signed Android APK/AAB and Play Store release require separate Android build, signing, policy and release steps. Developer payouts must not be advertised until payment provider onboarding, age/identity/tax checks, payout terms and legal compliance are complete.
+
+Never put a Supabase service_role key in frontend environment variables or browser code. The anon key is intended for client use only when RLS is correctly configured.
