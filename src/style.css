@@ -5,3 +5,44 @@
 .filefield{padding:15px;border:1px dashed #8173ff66;border-radius:10px;background:#17182b}
 .filefield span{display:flex;align-items:center;gap:8px;color:#c9c0ff;font-weight:700}
 .filefield input{padding:10px!important}.filefield small{color:#909bb1;font-size:11px}
+
+
+/* STORE AI dark-neon redesign */
+:root{color:#f7f5ff;background:#050713}
+body{background:radial-gradient(ellipse at 78% 12%,#16105a 0,transparent 35%),radial-gradient(ellipse at 5% 45%,#071b45 0,transparent 35%),#050713;color:#f7f5ff}
+header{height:80px;padding:0 max(calc((100% - 1320px)/2),3%);background:#050713eF;border-bottom:1px solid #30265f;box-shadow:0 8px 35px #02040c88}
+.brand{font-size:22px;letter-spacing:-.5px;gap:12px}.brand b{color:#20e4ff}.brand small{letter-spacing:1.5px;color:#9da5c6;font-size:9px}
+.brandmark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#8b35ff,#05d9f4);box-shadow:0 0 28px #773dff88;font-size:25px}
+nav{gap:5px}nav button,.header-actions>button{color:#c4c9e4;border:1px solid transparent;border-radius:28px;padding:11px 16px;font-weight:600}
+nav button.active,nav button:hover,.header-actions>button:hover{background:linear-gradient(100deg,#782bfa,#075fe8);color:white;box-shadow:0 0 24px #7138ff88}
+.header-actions{display:flex;align-items:center;gap:8px}.header-actions>button{display:flex;align-items:center;gap:8px;background:#15162e;border-color:#4a348b}
+main{max-width:1380px;padding:0 30px}
+.hero{margin:28px 0 32px;min-height:390px;border-radius:24px;border:1px solid #3c2b84;background:radial-gradient(ellipse at 78% 50%,#2520a8 0,transparent 38%),linear-gradient(110deg,#090d24 0%,#10113b 55%,#090d20 100%);box-shadow:inset 0 0 55px #3421a533,0 15px 55px #02040c88;padding:48px 4%}
+.hero-copy{max-width:560px}.hero .eyebrow{display:inline-flex;align-items:center;padding:9px 15px;border:1px solid #7344ff66;border-radius:24px;background:#28145c99;color:#d9d1ff;letter-spacing:.8px}
+h1{font-size:clamp(42px,5.5vw,68px);letter-spacing:-2px;line-height:1.02}
+h1 em{background:linear-gradient(90deg,#e66cff,#8a64ff,#05d7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:16px;color:#d0d5ee;max-width:490px}
+.primary{border-radius:28px;background:linear-gradient(100deg,#b329f7,#087df4);box-shadow:0 0 28px #8a32ff77;padding:14px 23px}
+.hero-art{width:43%;height:300px}
+.orb{width:220px;height:220px;border:1px solid #8c73ff;background:linear-gradient(145deg,#2224a0,#090d28 72%);font-size:106px;box-shadow:0 0 55px #562cff99,inset 0 0 40px #11baff44;position:relative}
+.orb:before{content:"";position:absolute;inset:-24px;border:4px solid transparent;border-top-color:#ef62ff;border-bottom-color:#04dfff;border-radius:50%;transform:rotate(-25deg);filter:drop-shadow(0 0 12px #bd45ff)}
+.orb:after{content:"✦";position:absolute;right:-55px;top:10px;color:#16dfff;font-size:30px;text-shadow:0 0 20px #0cf}
+.float{border-color:#7b5bff99;background:#101737;color:#e4dcff;box-shadow:0 0 22px #582fff55}
+.toolbar{align-items:center;margin:20px 0 0}.toolbar h2{font-size:29px}.toolbar .eyebrow{color:#a68aff}
+.search{background:#11152d;border:1px solid #5540a0;border-radius:28px;height:46px;width:min(360px,100%);color:#c4b6ff}.search input{color:#fff}
+.chips{gap:10px;margin:19px 0 27px}.chips button{background:linear-gradient(145deg,#141a38,#0b1022);border:1px solid #35356a;color:#d0d3ef;border-radius:13px;padding:11px 16px;font-weight:600}.chips button.chosen,.chips button:hover{background:linear-gradient(100deg,#6f2ce9,#075fce);border-color:#9e6dff;color:#fff;box-shadow:0 0 18px #643bff66}
+.gamegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gamecard{background:linear-gradient(145deg,#171b38,#090f21);border:1px solid #39366f;border-radius:19px;box-shadow:0 10px 28px #0005}
+.gamecard:hover{border-color:#9a63ff;box-shadow:0 0 25px #683aff55}
+.gameicon{height:145px;background:radial-gradient(circle at 50% 80%,#3430a1,#121a38 70%);font-size:67px}
+.gameinfo{padding:19px}.gameinfo .eyebrow{color:#a996ff}.gameinfo h3{font-size:20px}.gameinfo p{color:#aeb6d3}
+.gamefoot{border-color:#34345c;color:#b7bfdd}.gamefoot button{color:#6be4ff}
+.noticebar{background:#0c263b;border-color:#11618b;color:#a9e9ff}
+.submitform,.appmeta,.modalbox,.review{background:linear-gradient(145deg,#171b38,#0a1022);border-color:#39366f}
+.submitform input,.submitform textarea,.submitform select,.modalbox input{background:#090e20;border-color:#393b72;color:#fff}
+.adminstats div{background:#151a35;border-color:#39366f}
+.detailhero{background:linear-gradient(120deg,#171b38,#0b1022);border-color:#39366f}
+.bigicon{background:linear-gradient(145deg,#4632a8,#111c46)}
+footer{border-color:#2b2a55;color:#a4acd0}
+@media(max-width:760px){header{padding:0 14px}.brand{font-size:17px}.brandmark{width:39px;height:39px}nav button{padding:9px 8px;font-size:10px}.hero{padding:34px 25px}.hero-art{width:35%}.orb{width:145px;height:145px;font-size:70px}main{padding:0 16px}.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){header{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 13px;gap:7px}.brand{font-size:15px}.brandmark{width:34px;height:34px}nav{order:3;width:100%;justify-content:space-between}nav button{font-size:10px;padding:8px 10px}.header-actions>button{font-size:11px;padding:8px 11px}.hero{margin-top:16px;min-height:310px}.hero-art{display:none}.gamegrid{grid-template-columns:1fr}.chips{gap:7px}.chips button{padding:9px 12px;font-size:11px}}
