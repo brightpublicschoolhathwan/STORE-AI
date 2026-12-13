@@ -43,9 +43,7 @@ function App() {
         const { data: profileData } = await supabase.from('profiles').select('display_name,role').eq('id', current.user.id).maybeSingle();
         if (active) setProfile(profileData || null);
       } else if (active) setProfile(null);
-      let request = supabase.from('games').select('*').order('created_at', { ascending:false });
-      if (!current || profile?.role !== 'admin') request = request.eq('status', 'approved');
-      const { data, error } = await request;
+      const { data, error } = await supabase.from('games').select('*').order('created_at', { ascending:false });
       if (!active) return;
       if (error) { ping('Could not load online games: ' + error.message); return; }
       setGames([ ...seed, ...(data || []).map(g => ({...g, sample:false})) ]);
@@ -92,9 +90,7 @@ function App() {
   async function refreshGames() {
     if (!isSupabaseConfigured) return;
     const isAdmin = profile?.role === 'admin';
-    let request = supabase.from('games').select('*').order('created_at', {ascending:false});
-    if (!isAdmin) request = request.eq('status','approved');
-    const { data, error } = await request;
+    const { data, error } = await supabase.from('games').select('*').order('created_at', {ascending:false});
     if (!error) setGames([...seed, ...(data || []).map(g => ({...g, sample:false}))]);
   }
   const decide = async (game, status) => {
